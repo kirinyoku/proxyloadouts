@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { useTranslation } from 'react-i18next'
+import { PxlMark } from './PxlMark'
 import { Spinner } from '@/components/ui/spinner'
 import { cn } from '@/lib/utils'
 
@@ -13,7 +14,7 @@ export interface PageLoaderProps extends React.HTMLAttributes<HTMLDivElement> {
    */
   fixed?: boolean
   /**
-   * Spinner size inside the loader card.
+   * Spinner size for the non-fixed loader card.
    * Defaults to 'lg' (32px, slightly larger for clear screen visibility).
    */
   spinnerSize?: 'md' | 'lg' | 'xl'
@@ -47,10 +48,13 @@ export function PageLoader({
       )}
       {...props}
     >
-      {/* ZZZ Chamfered Box with Symmetric Dual-Arc Spinner */}
-      <div className="relative flex size-14 items-center justify-center rounded-[14px_14px_0_14px] border-2 border-black bg-card shadow-[inset_0_2px_3px_rgba(255,255,255,0.08),0_8px_32px_rgba(0,0,0,0.5)]">
-        <Spinner size={spinnerSize} color="primary" />
-      </div>
+      {fixed ? (
+        <PxlMark className="size-14 motion-safe:animate-pulse" />
+      ) : (
+        <div className="relative flex size-14 items-center justify-center rounded-[14px_14px_0_14px] border-2 border-black bg-card shadow-[inset_0_2px_3px_rgba(255,255,255,0.08),0_8px_32px_rgba(0,0,0,0.5)]">
+          <Spinner size={spinnerSize} color="primary" />
+        </div>
+      )}
 
       {/* Primary Label with ZZZ Hazard Stripes */}
       <div className="flex items-center gap-3">
