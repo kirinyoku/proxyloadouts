@@ -453,7 +453,7 @@ const ru = {
   settings: {
     title: 'Настройки',
     pageTitle: 'Настройки аккаунта и оформления — ProxyLoadouts',
-    metaDescription: 'Управление привязанными UID Zenless Zone Zero, визуальными темами и настройками ProxyLoadouts.',
+    metaDescription: 'Управление привязанными UID Zenless Zone Zero, параметрами интерфейса и аккаунтом ProxyLoadouts.',
     eyebrow: '// SYSTEM',
     subtitle: 'Интерфейс и привязанные игровые UID',
     interfaceTitle: 'Интерфейс',

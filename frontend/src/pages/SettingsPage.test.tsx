@@ -19,9 +19,6 @@ vi.mock('react-i18next', async (importOriginal) => {
           'settings.languageTitle': 'Язык интерфейса',
           'settings.languageDesc': 'Выберите язык отображения меню.',
           'settings.colorPaletteTitle': 'Цветовая палитра',
-          'settings.colorPaletteDesc': 'Акцентная схема и оттенок поверхностей интерфейса.',
-          'settings.colorPaletteAcid': 'Acid Lime',
-          'settings.colorPaletteChampagne': 'Champagne & Bronze',
           'settings.cornerStyleTitle': 'Геометрия углов',
           'settings.cornerStyleDesc': 'Форма углов панелей и кнопок.',
           'settings.cornerStyleRounded': 'Скруглённые',
@@ -72,7 +69,6 @@ vi.mock('react-router-dom', () => ({
 
 const mockUseMe = vi.fn()
 const mockUseActiveAccount = vi.fn()
-const mockUseColorPalette = vi.fn()
 const mockUseCornerStyle = vi.fn()
 const mockUseBgAnimation = vi.fn()
 const mockCreateAccountMutation = { mutate: vi.fn(), isPending: false }
@@ -94,10 +90,6 @@ vi.mock('@/api/hooks', () => ({
 
 vi.mock('@/hooks/useActiveAccount', () => ({
   useActiveAccount: (options?: { enabled?: boolean }) => mockUseActiveAccount(options),
-}))
-
-vi.mock('@/hooks/useColorPalette', () => ({
-  useColorPalette: () => mockUseColorPalette(),
 }))
 
 vi.mock('@/hooks/useCornerStyle', () => ({
@@ -125,11 +117,6 @@ const mockAccount2: GameAccount = {
 describe('SettingsPage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    mockUseColorPalette.mockReturnValue({
-      colorPalette: 'acid',
-      isChampagne: false,
-      setColorPalette: vi.fn(),
-    })
     mockUseCornerStyle.mockReturnValue({
       cornerStyle: 'rounded',
       isSharp: false,
@@ -219,17 +206,11 @@ describe('SettingsPage', () => {
     expect(html).not.toContain('Выберите язык отображения меню.')
     expect(html).not.toContain('Форма углов панелей и кнопок.')
     expect(html).not.toContain('Анимированный фон в стиле ZZZ.')
-    // Color palette and Corner geometry are radiogroups with preview glyphs per option
-    expect(html).toContain('Цветовая палитра')
-    expect(html).toContain('Acid Lime')
-    expect(html).toContain('Champagne &amp; Bronze')
-    expect(html.match(/role="radiogroup"/g)).toHaveLength(2)
-    expect(html.match(/role="radio"/g)).toHaveLength(4)
-    expect(html).toContain('data-slot="palette-wells"')
-    expect(html).not.toContain('data-slot="active-palette-label"')
+    expect(html).not.toContain('Цветовая палитра')
+    expect(html).toContain('aria-label="Геометрия углов"')
+    expect(html.match(/role="radiogroup"/g)).toHaveLength(1)
+    expect(html.match(/role="radio"/g)).toHaveLength(2)
     expect(html).toContain('data-keep-rounded="true"')
-    expect(html).toContain('data-palette-swatch="acid"')
-    expect(html).toContain('data-palette-swatch="champagne"')
     // Background animation is a switch reflecting the enabled mode
     expect(html).toContain('role="switch"')
     expect(html).toContain('aria-checked="true"')
@@ -269,26 +250,6 @@ describe('SettingsPage', () => {
     )
     expect(group.match(/aria-checked="true"/g)).toHaveLength(1)
     expect(group).toContain('Острые')
-  })
-
-  it('marks the champagne color palette as the selected option', () => {
-    mockUseColorPalette.mockReturnValue({
-      colorPalette: 'champagne',
-      isChampagne: true,
-      setColorPalette: vi.fn(),
-    })
-    mockUseMe.mockReturnValue({ data: null })
-    mockUseActiveAccount.mockReturnValue({ activeAccount: null, accounts: [], isPending: false })
-
-    const html = renderToString(<SettingsPage />)
-
-    const group = html.slice(
-      html.indexOf('aria-label="Цветовая палитра"'),
-      html.indexOf('aria-label="Геометрия углов"')
-    )
-    expect(group.match(/aria-checked="true"/g)).toHaveLength(1)
-    expect(group).toContain('Champagne &amp; Bronze')
-    expect(group).toContain('aria-label="Champagne &amp; Bronze"')
   })
 
   it('renders an empty state when the account list is empty', () => {

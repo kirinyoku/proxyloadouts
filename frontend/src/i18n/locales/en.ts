@@ -455,7 +455,7 @@ const en: TranslationSchema = {
   settings: {
     title: 'Settings',
     pageTitle: 'Account & Appearance Settings — ProxyLoadouts',
-    metaDescription: 'Configure your linked Zenless Zone Zero UIDs, visual themes, and ProxyLoadouts account preferences.',
+    metaDescription: 'Manage linked Zenless Zone Zero UIDs, interface preferences, and your ProxyLoadouts account.',
     eyebrow: '// SYSTEM',
     subtitle: 'Interface and linked game UIDs',
     interfaceTitle: 'Interface',
