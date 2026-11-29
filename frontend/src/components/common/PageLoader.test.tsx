@@ -15,14 +15,15 @@ vi.mock('react-i18next', () => ({
 }))
 
 describe('PageLoader component', () => {
-  it('renders default full-screen centered loader with role="status" and size-8 (lg) spinner', () => {
+  it('renders default full-screen centered loader with role="status" and cat symbol', () => {
     const html = renderToString(<PageLoader />)
 
     expect(html).toContain('role="status"')
     expect(html).toContain('fixed inset-0')
     expect(html).toContain('min-h-dvh')
     expect(html).toContain('items-center justify-center')
-    expect(html).toContain('size-8') // size="lg" spinner
+    expect(html).toContain('src="/favicon.svg?v=cat"')
+    expect(html).toContain('motion-safe:animate-pulse')
     expect(html).toContain('common.loading')
   })
 

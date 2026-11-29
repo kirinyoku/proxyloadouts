@@ -84,6 +84,7 @@ describe('BuildShareImage', () => {
     const footerWatermarkIdx = footerHtml.indexOf('proxyloadouts.com')
     const footerUpdatedIdx = footerHtml.indexOf('<p ')
     expect(footerWatermarkIdx).toBeGreaterThan(-1)
+    expect(footerHtml).toContain('src="/favicon.svg?v=cat"')
     expect(footerUpdatedIdx).toBeGreaterThan(footerWatermarkIdx)
   })
 

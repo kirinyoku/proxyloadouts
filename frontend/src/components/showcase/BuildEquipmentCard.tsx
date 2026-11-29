@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Layers } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { PxlMark } from '@/components/common/PxlMark'
 import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { AttributeBadge, SpecialtyBadge } from '@/components/ui/game-badge'
 import { MindscapeBadge } from '@/components/ui/MindscapeBadge'
@@ -185,7 +186,10 @@ export function BuildEquipmentCard(props: BuildEquipmentCardProps) {
         )}
       >
         {variant === 'image' && (
-          <span className="font-mono text-[11px] text-muted-foreground/60">proxyloadouts.com</span>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground/60">
+            <PxlMark size="xs" />
+            proxyloadouts.com
+          </span>
         )}
         <Description className="font-mono text-[11px] text-muted-foreground/60">
           {t('roster.updatedAt', { date: formatDateTime(build.updated_at) })}

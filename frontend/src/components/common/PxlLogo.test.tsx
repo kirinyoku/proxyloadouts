@@ -7,7 +7,7 @@ describe('PxlLogo', () => {
     const html = renderToString(<PxlLogo />)
 
     expect(html).not.toContain('<svg')
-    expect(html).toContain('aria-label="PXL"')
+    expect(html).toContain('aria-label="ProxyLoadouts"')
     expect(html).toContain('text-primary')
   })
 
@@ -21,7 +21,7 @@ describe('PxlLogo', () => {
   it('can hide subtitle when showSubtitle is false', () => {
     const html = renderToString(<PxlLogo showSubtitle={false} />)
 
-    expect(html).toContain('aria-label="PXL"')
+    expect(html).toContain('aria-label="ProxyLoadouts"')
     expect(html).not.toContain('PROXY')
   })
 
@@ -31,12 +31,13 @@ describe('PxlLogo', () => {
     expect(html).toContain('ZZZ BUILD SYSTEM')
   })
 
-  it('renders PxlMark SVG emblem when showMark is true', () => {
+  it('renders the decorative cat symbol beside the brand name', () => {
     const html = renderToString(<PxlLogo showMark />)
 
-    expect(html).toContain('<svg')
-    expect(html).toContain('pxl-mark-glow')
-    expect(html).toContain('aria-label="PXL"')
+    expect(html).toContain('src="/favicon.svg?v=cat"')
+    expect(html).toContain('alt="" aria-hidden="true"')
+    expect(html).toContain('size-9')
+    expect(html).toContain('aria-label="ProxyLoadouts"')
     expect(html).toContain('PROXY')
     expect(html).toContain('LOADOUTS')
   })

@@ -12,12 +12,7 @@ interface PxlLogoProps {
   badgeText?: string
 }
 
-/**
- * PxlLogo brand lockup.
- * When `showMark` is true, renders the PxlMark emblem perfectly aligned in height
- * with the adjacent PROXYLOADOUTS typography, eliminating redundant duplicate PXL text.
- * When `showMark` is false, renders the legacy text-only wordmark lockup.
- */
+/** ProxyLoadouts lockup with an optional cat symbol. */
 export function PxlLogo({
   className,
   size = 'md',
@@ -74,7 +69,7 @@ export function PxlLogo({
   return (
     <div
       role="img"
-      aria-label="PXL"
+      aria-label="ProxyLoadouts"
       className={cn(
         'group inline-flex select-none leading-none',
         layout === 'horizontal'
@@ -87,7 +82,7 @@ export function PxlLogo({
       {showMark && (
         <PxlMark
           size={markSizes[size]}
-          className="transition-transform duration-200 ease-out group-hover:scale-105 motion-reduce:transition-none"
+          className="transition-transform duration-200 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none"
         />
       )}
 
