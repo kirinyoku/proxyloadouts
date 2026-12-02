@@ -112,10 +112,13 @@ var agentSlugToIDMap = map[string]int{
 	"norma":          1571,
 	"remielle":       1581,
 	"sigrid":         1591,
+	"sunbringer":     1601,
 	"claret":         1611,
 	"roxy":           1621,
 	"severian":       1631,
 	"phoenix":        1641,
+	"kafka":          1651,
+	"robin":          1661,
 }
 
 type CardParseResult struct {

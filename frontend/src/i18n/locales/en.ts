@@ -571,6 +571,7 @@ const en: TranslationSchema = {
   attributes: {
     Physical: 'Physical',
     Fire: 'Fire',
+    GenesisFlare: 'Genesis Flare',
     Ice: 'Ice',
     Electric: 'Electric',
     Ether: 'Ether',

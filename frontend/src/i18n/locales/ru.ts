@@ -569,6 +569,7 @@ const ru = {
   attributes: {
     Physical: 'Физический',
     Fire: 'Огонь',
+    GenesisFlare: 'Первоискра',
     Ice: 'Лёд',
     Electric: 'Электрический',
     Ether: 'Эфир',

@@ -50,6 +50,7 @@
     --color-info: var(--info);
     --color-attr-physical: var(--attr-physical);
     --color-attr-fire: var(--attr-fire);
+    --color-attr-genesis-flare: var(--attr-genesis-flare);
     --color-attr-ice: var(--attr-ice);
     --color-attr-electric: var(--attr-electric);
     --color-attr-ether: var(--attr-ether);
@@ -101,6 +102,7 @@
     /* Agent elemental attributes — ZZZ canon */
     --attr-physical: #f0d12a;
     --attr-fire: #ff5522;
+    --attr-genesis-flare: #63bafe;
     --attr-ice: #98eff0;
     --attr-electric: #bf6aff;
     --attr-ether: #fe427e;
